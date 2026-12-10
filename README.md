@@ -30,13 +30,15 @@
 
 ## 现成安装包
 
-`dist/` 目录已提供构建好的产物，直接取用即可：
+从 GitHub Releases 下载（[发布页](https://github.com/msyvex/daily-hub/releases/tag/v1.0.0)）：
 
-| 平台 | 文件 | 说明 |
+| 平台 | 下载 | 说明 |
 | --- | --- | --- |
-| Windows | `dist/DailyHub-Windows-免安装版.zip` | 解压后双击 `DailyHub 每日空间.exe` 运行，免安装无需管理员权限 |
-| Linux | `dist/DailyHub 每日空间-1.0.0.AppImage` | 赋予执行权限后直接运行 |
-| Android | `dist/android/DailyHub-v1.0.apk` | Android 5.0+ 安装即可，已签名（v1/v2/v3） |
+| Windows | [DailyHub-Windows-Portable.zip](https://github.com/msyvex/daily-hub/releases/download/v1.0.0/DailyHub-Windows-Portable.zip) | 解压后双击 `DailyHub 每日空间.exe` 运行，免安装无需管理员权限 |
+| Linux | [DailyHub-1.0.0.AppImage](https://github.com/msyvex/daily-hub/releases/download/v1.0.0/DailyHub-1.0.0.AppImage) | 赋予执行权限后直接运行 |
+| Android | [DailyHub-v1.0.apk](https://github.com/msyvex/daily-hub/releases/download/v1.0.0/DailyHub-v1.0.apk) | Android 5.0+ 安装即可，已签名（v1/v2/v3） |
+
+本地源码目录 `dist/` 下也保留了一份相同的构建产物。
 
 ## 源码运行
 
