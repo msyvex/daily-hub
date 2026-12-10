@@ -34,7 +34,7 @@
 
 | 平台 | 下载 | 说明 |
 | --- | --- | --- |
-| Windows | [DailyHub-Windows-Portable.zip](https://github.com/msyvex/daily-hub/releases/download/v1.0.0/DailyHub-Windows-Portable.zip) | 解压后双击 `DailyHub 每日空间.exe` 运行，免安装无需管理员权限 |
+| Windows | [DailyHub-1.0.0-Windows.exe](https://github.com/msyvex/daily-hub/releases/download/v1.0.0/DailyHub-1.0.0-Windows.exe) | 单文件便携版，双击即可运行，免安装无需管理员权限（另提供 [zip 免安装版](https://github.com/msyvex/daily-hub/releases/download/v1.0.0/DailyHub-Windows-Portable.zip)） |
 | Linux | [DailyHub-1.0.0.AppImage](https://github.com/msyvex/daily-hub/releases/download/v1.0.0/DailyHub-1.0.0.AppImage) | 赋予执行权限后直接运行 |
 | Android | [DailyHub-v1.0.apk](https://github.com/msyvex/daily-hub/releases/download/v1.0.0/DailyHub-v1.0.apk) | Android 5.0+ 安装即可，已签名（v1/v2/v3） |
 
