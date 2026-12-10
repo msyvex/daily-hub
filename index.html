@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="brand.fullTitle">DailyHub 每日空间</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">D</div>
+        <div class="brand-text">
+          <strong data-i18n="brand.name">DailyHub</strong>
+          <span data-i18n="brand.sub">每日空间</span>
+        </div>
+        <button class="sidebar-collapse" id="sidebar-collapse" title="收缩侧边栏">«</button>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-page="news">
+          <span class="nav-icon">📰</span>
+          <span data-i18n="nav.news">今日新闻</span>
+        </button>
+        <button class="nav-item" data-page="weather">
+          <span class="nav-icon">🌤️</span>
+          <span data-i18n="nav.weather">天气</span>
+        </button>
+        <button class="nav-item" data-page="todo">
+          <span class="nav-icon">✅</span>
+          <span data-i18n="nav.todo">待办清单</span>
+        </button>
+        <button class="nav-item" data-page="pomodoro">
+          <span class="nav-icon">🍅</span>
+          <span data-i18n="nav.pomodoro">番茄钟</span>
+        </button>
+        <button class="nav-item" data-page="habits">
+          <span class="nav-icon">🔥</span>
+          <span data-i18n="nav.habits">习惯打卡</span>
+        </button>
+        <button class="nav-item" data-page="finance">
+          <span class="nav-icon">💰</span>
+          <span data-i18n="nav.finance">记账本</span>
+        </button>
+        <button class="nav-item" data-page="quote">
+          <span class="nav-icon">💬</span>
+          <span data-i18n="nav.quote">每日一言</span>
+        </button>
+        <button class="nav-item" data-page="countdown">
+          <span class="nav-icon">⏳</span>
+          <span data-i18n="nav.countdown">倒计时</span>
+        </button>
+        <button class="nav-item" data-page="decision">
+          <span class="nav-icon">🎲</span>
+          <span data-i18n="nav.decision">决策助手</span>
+        </button>
+        <button class="nav-item" data-page="games">
+          <span class="nav-icon">🎮</span>
+          <span data-i18n="nav.games">小游戏</span>
+        </button>
+        <button class="nav-item" data-page="mbti">
+          <span class="nav-icon">🧠</span>
+          <span data-i18n="nav.mbti">MBTI 测试</span>
+        </button>
+        <button class="nav-item" data-page="calendar">
+          <span class="nav-icon">📅</span>
+          <span data-i18n="nav.calendar">日历</span>
+        </button>
+        <button class="nav-item" data-page="notes">
+          <span class="nav-icon">📝</span>
+          <span data-i18n="nav.notes">笔记</span>
+        </button>
+        <button class="nav-item" data-page="calculator">
+          <span class="nav-icon">🧮</span>
+          <span data-i18n="nav.calculator">计算器</span>
+        </button>
+        <button class="nav-item" data-page="password">
+          <span class="nav-icon">🔐</span>
+          <span data-i18n="nav.password">密码生成</span>
+        </button>
+        <button class="nav-item" data-page="clock">
+          <span class="nav-icon">🌍</span>
+          <span data-i18n="nav.clock">世界时钟</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="date-box">
+          <span class="date-label" data-i18n="common.today">今天</span>
+          <strong id="side-date">--</strong>
+          <span id="side-weekday">--</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" title="切换浅色/深色模式">
+          <span class="theme-icon" id="theme-icon">☀️</span>
+          <span class="theme-label" id="theme-label" data-i18n="common.theme.light">浅色模式</span>
+        </button>
+        <div class="lang-switch" id="lang-switch">
+          <button class="lang-current" id="lang-current" title="切换语言">🌐 <span id="lang-current-label">简体中文</span> ▾</button>
+          <div class="lang-menu hidden" id="lang-menu"></div>
+        </div>
+        <span class="version hidden" id="app-version">v1.0.0</span>
+      </div>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main">
+      <!-- 新闻页 -->
+      <section class="page active" id="page-news">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="news.title">今日新闻</h1>
+            <p class="subtitle" data-i18n="news.subtitle">聚合知乎日报 · 百度热搜 · 今日头条，来源真实，每日更新</p>
+          </div>
+          <div class="header-actions">
+            <div class="tab-group" id="news-tabs">
+              <button class="tab active" data-source="zhihu" data-i18n="news.tabZhihu">知乎日报</button>
+              <button class="tab" data-source="baidu" data-i18n="news.tabBaidu">百度热搜</button>
+              <button class="tab" data-source="toutiao" data-i18n="news.tabToutiao">今日头条</button>
+            </div>
+            <button class="btn btn-primary" id="news-refresh" data-i18n="common.refresh">🔄 刷新</button>
+          </div>
+        </header>
+
+        <div class="notice" id="news-notice"></div>
+
+        <div class="news-list" id="news-list">
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p data-i18n="news.loading">正在加载新闻…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 小游戏页 -->
+      <section class="page" id="page-games">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="games.title">小游戏</h1>
+            <p class="subtitle" data-i18n="games.subtitle">四款经典游戏，工作学习之余放松一下</p>
+          </div>
+        </header>
+
+        <div id="game-hub" class="game-hub">
+          <button class="game-card" data-game="snake">
+            <div class="game-icon snake">🐍</div>
+            <h3 data-i18n="game.snake">贪吃蛇</h3>
+            <p data-i18n="game.snakeDesc">方向键控制，吃掉食物不断变长</p>
+            <span class="game-tag" data-i18n="game.snakeTag">键盘操作</span>
+          </button>
+          <button class="game-card" data-game="2048">
+            <div class="game-icon g2048">2️⃣</div>
+            <h3>2048</h3>
+            <p data-i18n="game.2048Desc">合并相同数字，挑战 2048</p>
+            <span class="game-tag" data-i18n="game.2048Tag">策略</span>
+          </button>
+          <button class="game-card" data-game="minesweeper">
+            <div class="game-icon mines">💣</div>
+            <h3 data-i18n="game.mines">扫雷</h3>
+            <p data-i18n="game.minesDesc">推理雷区位置，别踩到地雷</p>
+            <span class="game-tag" data-i18n="game.minesTag">推理</span>
+          </button>
+          <button class="game-card" data-game="memory">
+            <div class="game-icon memory">🃏</div>
+            <h3 data-i18n="game.memory">记忆翻牌</h3>
+            <p data-i18n="game.memoryDesc">翻开配对相同的卡牌，考验记忆</p>
+            <span class="game-tag" data-i18n="game.memoryTag">记忆</span>
+          </button>
+        </div>
+
+        <div id="game-stage" class="game-stage hidden">
+          <div class="stage-toolbar">
+            <button class="btn btn-ghost" id="game-back" data-i18n="common.back">← 返回游戏列表</button>
+            <h2 id="game-title">游戏</h2>
+            <div class="stage-stats" id="game-stats"></div>
+          </div>
+          <div id="game-content" class="game-content"></div>
+        </div>
+      </section>
+
+      <!-- MBTI 页 -->
+      <section class="page" id="page-mbti">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="mbti.title">MBTI 人格测试</h1>
+            <p class="subtitle" data-i18n="mbti.subtitle">通过 28 道情境题，探索你的性格类型</p>
+          </div>
+        </header>
+
+        <div id="mbti-intro" class="mbti-intro">
+          <div class="mbti-hero">
+            <div class="mbti-hero-icon">🧬</div>
+            <h2 data-i18n="mbti.heroTitle">认识真实的自己</h2>
+            <p><span data-i18n="mbti.heroDesc">MBTI 依据四个维度将人格分为 16 型：能量来源（E/I）、信息获取（S/N）、决策方式（T/F）、生活态度（J/P）。选择最符合你真实状态的答案，看看你是哪一型。</span></p>
+            <button class="btn btn-primary btn-lg" id="mbti-start" data-i18n="mbti.start">开始测试</button>
+          </div>
+          <div class="mbti-dims">
+            <div class="dim-card"><span data-i18n="mbti.dim1">E / I</span><strong data-i18n="mbti.dim1n">外向 / 内向</strong><p data-i18n="mbti.dim1d">你从哪里获得能量</p></div>
+            <div class="dim-card"><span data-i18n="mbti.dim2">S / N</span><strong data-i18n="mbti.dim2n">实感 / 直觉</strong><p data-i18n="mbti.dim2d">你如何获取信息</p></div>
+            <div class="dim-card"><span data-i18n="mbti.dim3">T / F</span><strong data-i18n="mbti.dim3n">思考 / 情感</strong><p data-i18n="mbti.dim3d">你如何做决定</p></div>
+            <div class="dim-card"><span data-i18n="mbti.dim4">J / P</span><strong data-i18n="mbti.dim4n">判断 / 知觉</strong><p data-i18n="mbti.dim4d">你如何安排生活</p></div>
+          </div>
+        </div>
+
+        <div id="mbti-quiz" class="mbti-quiz hidden">
+          <div class="quiz-progress">
+            <div class="progress-info"><span id="quiz-count"></span><span id="quiz-dim"></span></div>
+            <div class="progress-track"><div class="progress-fill" id="quiz-progress-fill"></div></div>
+          </div>
+          <div class="quiz-card">
+            <h3 id="quiz-question"></h3>
+            <div class="quiz-options" id="quiz-options"></div>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn btn-ghost" id="quiz-prev" disabled data-i18n="mbti.prev">← 上一题</button>
+            <button class="btn btn-primary" id="quiz-next" data-i18n="mbti.next">下一题 →</button>
+          </div>
+        </div>
+
+        <div id="mbti-result" class="mbti-result hidden"></div>
+      </section>
+
+      <!-- 天气页 -->
+      <section class="page" id="page-weather">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="weather.title">天气查询</h1>
+            <p class="subtitle" data-i18n="weather.subtitle">实时天气与未来 6 天预报 · 数据来自 Open-Meteo</p>
+          </div>
+          <div class="header-actions">
+            <input type="text" id="city-input" class="city-input" data-i18n-ph="weather.cityPh" placeholder="输入城市，如：北京" />
+            <button class="btn btn-primary" id="city-search" data-i18n="common.search">🔍 搜索</button>
+            <button class="btn btn-ghost" id="weather-locate" data-i18n="weather.locate">📍 定位</button>
+          </div>
+        </header>
+        <div id="city-results" class="city-results hidden"></div>
+        <div id="weather-content" class="weather-content">
+          <div class="empty-state"><div class="empty-icon">🌤️</div><p data-i18n="weather.emptyHint">搜索城市或点击定位，查看实时天气</p></div>
+        </div>
+      </section>
+
+      <!-- 待办清单页 -->
+      <section class="page" id="page-todo">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="todo.title">待办清单</h1>
+            <p class="subtitle" id="todo-summary"></p>
+          </div>
+        </header>
+        <div class="todo-app">
+          <div class="todo-input-row">
+            <input type="text" id="todo-input" class="todo-input" data-i18n-ph="todo.ph" placeholder="添加新任务，回车确认" />
+            <button class="btn btn-primary" id="todo-add" data-i18n="common.add">＋ 添加</button>
+          </div>
+          <div class="todo-filters" id="todo-filters">
+            <button class="todo-filter active" data-filter="all" data-i18n="common.all">全部</button>
+            <button class="todo-filter" data-filter="active" data-i18n="common.active">进行中</button>
+            <button class="todo-filter" data-filter="done" data-i18n="common.done">已完成</button>
+            <button class="todo-filter todo-clear" data-filter="clear" data-i18n="common.clearDone">清除已完成</button>
+          </div>
+          <ul class="todo-list" id="todo-list"></ul>
+        </div>
+      </section>
+
+      <!-- 番茄钟页 -->
+      <section class="page" id="page-pomodoro">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="pomo.title">番茄钟</h1>
+            <p class="subtitle" data-i18n="pomo.subtitle">专注 25 分钟，休息 5 分钟，保持高效节奏</p>
+          </div>
+        </header>
+        <div class="pomo-app">
+          <div class="pomo-modes" id="pomo-modes">
+            <button class="pomo-mode active" data-mode="focus" data-i18n="pomo.focus">专注</button>
+            <button class="pomo-mode" data-mode="short" data-i18n="pomo.short">短休息</button>
+            <button class="pomo-mode" data-mode="long" data-i18n="pomo.long">长休息</button>
+          </div>
+          <div class="pomo-circle" id="pomo-circle">
+            <div class="pomo-time" id="pomo-time">25:00</div>
+            <div class="pomo-label" id="pomo-label"></div>
+          </div>
+          <div class="pomo-controls">
+            <button class="btn btn-primary btn-lg" id="pomo-start" data-i18n="pomo.start">▶ 开始</button>
+            <button class="btn btn-ghost" id="pomo-reset" data-i18n="pomo.reset">↻ 重置</button>
+          </div>
+          <div class="pomo-stats">
+            <div class="pomo-stat"><strong id="pomo-count">0</strong><span data-i18n="pomo.todayCount">今日完成</span></div>
+            <div class="pomo-stat"><strong id="pomo-minutes">0</strong><span data-i18n="pomo.minutes">专注分钟</span></div>
+          </div>
+          <p class="pomo-tip" id="pomo-tip" data-i18n="pomo.tip">完成后会自动切换，可连续专注多个番茄</p>
+        </div>
+      </section>
+
+      <!-- 习惯打卡页 -->
+      <section class="page" id="page-habits">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="habit.title">习惯打卡</h1>
+            <p class="subtitle" data-i18n="habit.subtitle">每天坚持一点点，看见累积的力量</p>
+          </div>
+        </header>
+        <div class="habit-app">
+          <div class="todo-input-row">
+            <input type="text" id="habit-input" class="todo-input" data-i18n-ph="habit.ph" placeholder="添加一个新习惯，如：阅读 30 分钟" />
+            <button class="btn btn-primary" id="habit-add" data-i18n="common.add">＋ 添加</button>
+          </div>
+          <div class="habit-week" id="habit-week"></div>
+          <div class="habit-list" id="habit-list"></div>
+        </div>
+      </section>
+
+      <!-- 记账本页 -->
+      <section class="page" id="page-finance">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="finance.title">记账本</h1>
+            <p class="subtitle" data-i18n="finance.subtitle">记录每一笔收支，理清你的钱袋子</p>
+          </div>
+          <div class="header-actions">
+            <select id="finance-month" class="city-input" style="min-width:auto"></select>
+          </div>
+        </header>
+        <div class="finance-app">
+          <div class="finance-form">
+            <div class="fin-type" id="fin-type">
+              <button class="fin-type-btn active" data-type="expense" data-i18n="finance.expense">支出</button>
+              <button class="fin-type-btn" data-type="income" data-i18n="finance.income">收入</button>
+            </div>
+            <input type="number" id="fin-amount" class="fin-input" data-i18n-ph="finance.amountPh" placeholder="金额" step="0.01" min="0" />
+            <select id="fin-category" class="fin-input"></select>
+            <input type="text" id="fin-note" class="fin-input" data-i18n-ph="finance.notePh" placeholder="备注（可选）" />
+            <input type="date" id="fin-date" class="fin-input" />
+            <button class="btn btn-primary" id="fin-add" data-i18n="finance.add">＋ 记一笔</button>
+          </div>
+          <div class="finance-summary" id="finance-summary"></div>
+          <div class="finance-chart" id="finance-chart"></div>
+          <ul class="finance-list" id="finance-list"></ul>
+        </div>
+      </section>
+
+      <!-- 每日一言页 -->
+      <section class="page" id="page-quote">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="quote.title">每日一言</h1>
+            <p class="subtitle" data-i18n="quote.subtitle">一句话，一份心情，给忙碌的生活一点留白</p>
+          </div>
+        </header>
+        <div class="quote-app">
+          <div class="quote-card" id="quote-card">
+            <div class="quote-mark">"</div>
+            <p class="quote-text" id="quote-text"></p>
+            <p class="quote-author" id="quote-author"></p>
+          </div>
+          <div class="quote-actions">
+            <button class="btn btn-primary" id="quote-next" data-i18n="quote.next">🔄 换一句</button>
+            <button class="btn btn-ghost" id="quote-fav" data-i18n="common.fav">⭐ 收藏</button>
+            <button class="btn btn-ghost" id="quote-copy" data-i18n="common.copy">📋 复制</button>
+          </div>
+          <div class="quote-favs">
+            <h3><span data-i18n="quote.favs">我的收藏</span> <span id="quote-fav-count">0</span></h3>
+            <div id="quote-fav-list" class="quote-fav-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 倒计时页 -->
+      <section class="page" id="page-countdown">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="cd.title">倒计时</h1>
+            <p class="subtitle" data-i18n="cd.subtitle">期待的日子，一天天靠近</p>
+          </div>
+        </header>
+        <div class="countdown-app">
+          <div class="todo-input-row">
+            <input type="text" id="cd-name" class="todo-input" data-i18n-ph="cd.namePh" placeholder="事件名称，如：生日、考试" />
+            <input type="date" id="cd-date" class="fin-input" style="min-width:160px" />
+            <label class="cd-repeat"><input type="checkbox" id="cd-repeat" /> <span data-i18n="cd.repeat">每年重复</span></label>
+            <button class="btn btn-primary" id="cd-add" data-i18n="common.add">＋ 添加</button>
+          </div>
+          <div class="countdown-list" id="countdown-list"></div>
+        </div>
+      </section>
+
+      <!-- 决策助手页 -->
+      <section class="page" id="page-decision">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="decision.title">决策助手</h1>
+            <p class="subtitle" data-i18n="decision.subtitle">选择困难？让运气帮你做决定</p>
+          </div>
+        </header>
+        <div class="decision-app">
+          <div class="decision-grid">
+            <div class="decision-card">
+              <h3 data-i18n="decision.coin">🪙 抛硬币</h3>
+              <div class="coin" id="coin">?</div>
+              <button class="btn btn-primary" id="coin-flip" data-i18n="decision.flip">抛一次</button>
+            </div>
+            <div class="decision-card">
+              <h3 data-i18n="decision.dice">🎲 掷骰子</h3>
+              <div class="dice" id="dice">?</div>
+              <button class="btn btn-primary" id="dice-roll" data-i18n="decision.roll">掷一次</button>
+            </div>
+          </div>
+          <div class="decision-card decision-wide">
+            <h3 data-i18n="decision.choice">🎯 随机选择</h3>
+            <textarea id="choice-input" class="choice-input" data-i18n-ph="decision.choicePh" placeholder="每行输入一个选项"></textarea>
+            <button class="btn btn-primary" id="choice-pick" data-i18n="decision.pick">帮我选一个</button>
+            <div class="choice-result" id="choice-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 日历页 -->
+      <section class="page" id="page-calendar">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="cal.title">日历</h1>
+            <p class="subtitle" data-i18n="cal.subtitle">月历视图与日程安排，重要日子不错过</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-ghost" id="cal-prev" data-i18n="cal.prev">← 上月</button>
+            <strong id="cal-month-label" class="cal-month-label">--</strong>
+            <button class="btn btn-ghost" id="cal-next" data-i18n="cal.next">下月 →</button>
+            <button class="btn btn-primary" id="cal-today" data-i18n="cal.today">今天</button>
+          </div>
+        </header>
+        <div class="calendar-app">
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="cal-panel">
+            <h3 id="cal-day-title">--</h3>
+            <div class="cal-add-row">
+              <input type="time" id="cal-event-time" class="fin-input" style="width:120px" />
+              <input type="text" id="cal-event-input" class="todo-input" data-i18n-ph="cal.eventPh" placeholder="添加日程，回车确认" />
+              <button class="btn btn-primary" id="cal-event-add" data-i18n="cal.add">＋</button>
+            </div>
+            <div class="cal-day-list" id="cal-day-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 笔记页 -->
+      <section class="page" id="page-notes">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="notes.title">笔记</h1>
+            <p class="subtitle" data-i18n="notes.subtitle">随手记录灵感，自动保存到本地</p>
+          </div>
+          <div class="header-actions">
+            <input type="text" id="note-search" class="city-input" data-i18n-ph="notes.searchPh" placeholder="搜索笔记…" />
+            <button class="btn btn-primary" id="note-new" data-i18n="notes.new">＋ 新建笔记</button>
+          </div>
+        </header>
+        <div class="notes-layout">
+          <div class="notes-list-wrap">
+            <h3 class="notes-list-title" data-i18n="notes.all">全部笔记</h3>
+            <div class="notes-list" id="note-list"></div>
+          </div>
+          <div class="notes-app">
+            <div class="note-empty" id="note-empty">
+              <div class="empty-icon">📝</div>
+              <p data-i18n="notes.selectOrNew">选择一条笔记，或点击「新建笔记」开始</p>
+            </div>
+            <div class="note-editor hidden" id="note-editor">
+              <div class="note-editor-top">
+                <input type="text" id="note-title" class="note-title-input" data-i18n-ph="notes.titlePh" placeholder="笔记标题" />
+                <input type="text" id="note-tag" class="note-tag-input" data-i18n-ph="notes.tagPh" placeholder="标签（可选）" />
+                <button class="btn btn-ghost" id="note-del" data-i18n="notes.delete">🗑 删除</button>
+              </div>
+              <textarea id="note-body" class="note-body-input" data-i18n-ph="notes.bodyPh" placeholder="在这里写下你的想法…"></textarea>
+              <div class="note-meta" id="note-meta"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 计算器页 -->
+      <section class="page" id="page-calculator">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="calc.title">计算器</h1>
+            <p class="subtitle" data-i18n="calc.subtitle">基础运算与常用科学计算，支持键盘输入</p>
+          </div>
+        </header>
+        <div class="calc-app">
+          <div class="calc-main">
+            <div class="calc-screen">
+              <div class="calc-expr" id="calc-expr"></div>
+              <div class="calc-display" id="calc-display">0</div>
+            </div>
+            <div class="calc-keypad" id="calc-keypad">
+              <button class="calc-key fn" data-k="ac">AC</button>
+              <button class="calc-key fn" data-k="back">⌫</button>
+              <button class="calc-key fn" data-k="pct">%</button>
+              <button class="calc-key op" data-k="/">÷</button>
+              <button class="calc-key" data-k="7">7</button>
+              <button class="calc-key" data-k="8">8</button>
+              <button class="calc-key" data-k="9">9</button>
+              <button class="calc-key op" data-k="*">×</button>
+              <button class="calc-key" data-k="4">4</button>
+              <button class="calc-key" data-k="5">5</button>
+              <button class="calc-key" data-k="6">6</button>
+              <button class="calc-key op" data-k="-">−</button>
+              <button class="calc-key" data-k="1">1</button>
+              <button class="calc-key" data-k="2">2</button>
+              <button class="calc-key" data-k="3">3</button>
+              <button class="calc-key op" data-k="+">+</button>
+              <button class="calc-key sci" data-k="neg">±</button>
+              <button class="calc-key" data-k="0">0</button>
+              <button class="calc-key" data-k=".">.</button>
+              <button class="calc-key eq" data-k="=">=</button>
+            </div>
+            <div class="calc-sci">
+              <button class="calc-key sci" data-k="sq">x²</button>
+              <button class="calc-key sci" data-k="sqrt">√x</button>
+              <button class="calc-key sci" data-k="inv">1/x</button>
+            </div>
+          </div>
+          <div class="calc-history-panel">
+            <div class="calc-history-head">
+              <h3 data-i18n="calc.history">计算记录</h3>
+              <button class="btn btn-ghost" id="calc-clear-history" data-i18n="calc.clear">清空</button>
+            </div>
+            <div class="calc-history" id="calc-history"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 密码生成器页 -->
+      <section class="page" id="page-password">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="pw.title">密码生成器</h1>
+            <p class="subtitle" data-i18n="pw.subtitle">生成高强度随机密码，守护你的账户安全</p>
+          </div>
+        </header>
+        <div class="pw-app">
+          <div class="pw-main">
+            <div class="pw-output" id="pw-output">----</div>
+            <div class="pw-strength">
+              <div class="pw-strength-track"><div class="pw-strength-fill" id="pw-strength-bar"></div></div>
+              <span id="pw-strength-text">--</span>
+            </div>
+            <div class="pw-actions">
+              <button class="btn btn-primary" id="pw-generate" data-i18n="pw.generate">🔄 生成密码</button>
+              <button class="btn btn-ghost" id="pw-copy" data-i18n="common.copy">📋 复制</button>
+            </div>
+            <div class="pw-settings">
+              <div class="pw-length-row">
+                <label data-i18n="pw.length">密码长度</label>
+                <input type="range" id="pw-length" min="8" max="32" value="16" />
+                <strong id="pw-length-val">16</strong>
+              </div>
+              <div class="pw-options">
+                <label class="pw-opt-label"><input type="checkbox" class="pw-opt" value="upper" checked /> <span data-i18n="pw.upper">大写字母 A-Z</span></label>
+                <label class="pw-opt-label"><input type="checkbox" class="pw-opt" value="lower" checked /> <span data-i18n="pw.lower">小写字母 a-z</span></label>
+                <label class="pw-opt-label"><input type="checkbox" class="pw-opt" value="digit" checked /> <span data-i18n="pw.digit">数字 2-9</span></label>
+                <label class="pw-opt-label"><input type="checkbox" class="pw-opt" value="symbol" checked /> <span data-i18n="pw.symbol">特殊符号 !@#…</span></label>
+              </div>
+              <p class="pw-tip" data-i18n="pw.tip">已自动排除易混淆字符（O / 0 / I / l / 1）。密码在本地生成，不会上传。</p>
+            </div>
+          </div>
+          <div class="pw-history-panel">
+            <h3 data-i18n="pw.recent">最近生成</h3>
+            <div class="pw-history" id="pw-history"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 世界时钟页 -->
+      <section class="page" id="page-clock">
+        <header class="page-header">
+          <div>
+            <h1 data-i18n="clock.title">世界时钟</h1>
+            <p class="subtitle" data-i18n="clock.subtitle">查看全球主要城市时间与时差</p>
+          </div>
+          <div class="header-actions">
+            <select id="world-clock-add" class="city-input" style="min-width:auto"></select>
+            <button class="btn btn-primary" id="world-clock-add-btn" data-i18n="clock.add">＋ 添加城市</button>
+          </div>
+        </header>
+        <div class="clock-app">
+          <div class="local-clock">
+            <span class="local-clock-label" data-i18n="clock.local">本地时间</span>
+            <div class="local-clock-time" id="local-clock-time">--:--:--</div>
+            <div class="local-clock-date" id="local-clock-date">--</div>
+          </div>
+          <div class="world-clock-list" id="world-clock-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 新闻详情弹窗 -->
+  <div class="modal hidden" id="news-modal">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box">
+      <button class="modal-close" data-close-modal>×</button>
+      <div class="modal-body" id="news-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/i18n-packs/zh-CN.js"></script>
+  <script src="js/i18n-packs/en.js"></script>
+  <script src="js/i18n-packs/zh-TW.js"></script>
+  <script src="js/i18n-packs/ja.js"></script>
+  <script src="js/i18n-packs/ko.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/news.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/todo.js"></script>
+  <script src="js/pomodoro.js"></script>
+  <script src="js/habits.js"></script>
+  <script src="js/finance.js"></script>
+  <script src="js/quote.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/decision.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/notes.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/password.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/mbti.js"></script>
+  <script src="js/games/mobile-controls.js"></script>
+  <script src="js/games/snake.js"></script>
+  <script src="js/games/game2048.js"></script>
+  <script src="js/games/minesweeper.js"></script>
+  <script src="js/games/memory.js"></script>
+  <script src="js/games/index.js"></script>
+</body>
+</html>

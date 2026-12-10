@@ -1,0 +1,19 @@
+# 依赖
+node_modules/
+
+# 构建缓存
+build/
+
+# 大体积安装包（超过 GitHub 100MB 单文件限制，改由 Releases 提供）
+dist/*.AppImage
+dist/*.zip
+dist/win-unpacked/
+dist/linux-unpacked/
+
+# 签名私钥（切勿提交到公开仓库）
+dist/android/*.jks
+
+# 系统/日志
+.DS_Store
+npm-debug.log*
+yarn-error.log*

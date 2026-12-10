@@ -1,0 +1,52 @@
+{
+  "name": "daily-hub",
+  "version": "1.0.0",
+  "description": "每日资讯 + 小游戏 + MBTI 本地桌面应用",
+  "author": {
+    "name": "DailyHub",
+    "email": "support@dailyhub.local"
+  },
+  "homepage": "https://dailyhub.local",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.dailyhub.app",
+    "productName": "DailyHub 每日空间",
+    "icon": "assets/app-icon.png",
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!node_modules/**/test/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "maintainer": "DailyHub <support@dailyhub.local>"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    }
+  },
+  "allowScripts": {
+    "electron@30.5.1": true
+  }
+}
