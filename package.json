@@ -1,6 +1,6 @@
 {
   "name": "daily-hub",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "每日资讯 + 小游戏 + MBTI 本地桌面应用",
   "author": {
     "name": "DailyHub",
@@ -10,7 +10,11 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder"
+    "dist": "electron-builder",
+    "bump": "node scripts/bump-version.js",
+    "bump:minor": "node scripts/bump-version.js minor",
+    "bump:major": "node scripts/bump-version.js major",
+    "release": "node scripts/release.js"
   },
   "devDependencies": {
     "electron": "^30.0.0",
@@ -32,13 +36,15 @@
       "target": [
         "AppImage"
       ],
+      "artifactName": "DailyHub-${version}.${ext}",
       "category": "Utility",
       "maintainer": "DailyHub <support@dailyhub.local>"
     },
     "win": {
       "target": [
-        "nsis"
-      ]
+        "portable"
+      ],
+      "artifactName": "DailyHub-${version}-Windows.${ext}"
     },
     "mac": {
       "target": [

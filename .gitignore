@@ -12,6 +12,10 @@ dist/latest-linux.yml
 dist/win-unpacked/
 dist/linux-unpacked/
 
+# Android 构建产物（安装包统一由 GitHub Releases 提供）
+dist/android/*.apk
+dist/android/*.apk.idsig
+
 # 签名私钥（切勿提交到公开仓库）
 dist/android/*.jks
 

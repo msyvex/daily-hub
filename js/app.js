@@ -116,10 +116,12 @@
     applyCollapsed(!appShell.classList.contains('sidebar-collapsed'));
   });
 
-  // 版本号
+  // 版本号：桌面端走 IPC 读取 package.json，浏览器/APK 用统一的 version.js
+  const versionEl = document.getElementById('app-version');
+  if (window.DAILYHUB_VERSION) versionEl.textContent = 'v' + window.DAILYHUB_VERSION;
   if (window.electronAPI && window.electronAPI.getAppVersion) {
     window.electronAPI.getAppVersion().then((v) => {
-      document.getElementById('app-version').textContent = 'v' + v;
+      versionEl.textContent = 'v' + v;
     }).catch(() => {});
   }
 

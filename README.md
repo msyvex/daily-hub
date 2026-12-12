@@ -30,15 +30,17 @@
 
 ## 现成安装包
 
-从 GitHub Releases 下载（[发布页](https://github.com/msyvex/daily-hub/releases/tag/v1.0.0)）：
+从 GitHub Releases 下载（[全部版本](https://github.com/msyvex/daily-hub/releases)）。每个版本都是**独立发布**的 Release，需要旧版本可在发布页历史记录中下载。
+
+**最新版本 v1.1.0**（[该版本发布页](https://github.com/msyvex/daily-hub/releases/tag/v1.1.0)）：
 
 | 平台 | 下载 | 说明 |
 | --- | --- | --- |
-| Windows | [DailyHub-1.0.0-Windows.exe](https://github.com/msyvex/daily-hub/releases/download/v1.0.0/DailyHub-1.0.0-Windows.exe) | 单文件便携版，双击即可运行，免安装无需管理员权限（另提供 [zip 免安装版](https://github.com/msyvex/daily-hub/releases/download/v1.0.0/DailyHub-Windows-Portable.zip)） |
-| Linux | [DailyHub-1.0.0.AppImage](https://github.com/msyvex/daily-hub/releases/download/v1.0.0/DailyHub-1.0.0.AppImage) | 赋予执行权限后直接运行 |
-| Android | [DailyHub-v1.0.apk](https://github.com/msyvex/daily-hub/releases/download/v1.0.0/DailyHub-v1.0.apk) | Android 5.0+ 安装即可，已签名（v1/v2/v3） |
+| Windows | [DailyHub-1.1.0-Windows.exe](https://github.com/msyvex/daily-hub/releases/download/v1.1.0/DailyHub-1.1.0-Windows.exe) | 单文件便携版，双击即可运行，免安装无需管理员权限（另提供 [zip 免安装版](https://github.com/msyvex/daily-hub/releases/download/v1.1.0/DailyHub-1.1.0-Windows-Portable.zip)） |
+| Linux | [DailyHub-1.1.0.AppImage](https://github.com/msyvex/daily-hub/releases/download/v1.1.0/DailyHub-1.1.0.AppImage) | 赋予执行权限后直接运行 |
+| Android | [DailyHub-v1.1.0.apk](https://github.com/msyvex/daily-hub/releases/download/v1.1.0/DailyHub-v1.1.0.apk) | Android 5.0+ 安装即可，已签名（v1/v2/v3） |
 
-本地源码目录 `dist/` 下也保留了一份相同的构建产物。
+历史版本：[v1.0.0](https://github.com/msyvex/daily-hub/releases/tag/v1.0.0)。本地源码目录 `dist/` 下也保留了一份当前版本的构建产物。
 
 ## 源码运行
 
@@ -63,7 +65,32 @@ ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npx electron-builder -l
 
 国内网络若下载 Electron 二进制失败，加上 `ELECTRON_MIRROR` 镜像变量（如上）。
 
+三端一键打包（产物文件名自动带版本号）：
+
+```bash
+bash scripts/build-all.sh
+```
+
 Android APK 采用原生 WebView 壳 + JS 桥接实现：新闻请求由 Java 层发起以规避跨域限制，前端通过 `js/android-bridge.js` 适配层调用，与桌面端逻辑一致。签名密钥位于 `dist/android/dailyhub.jks`，重新签名需使用相同密钥。
+
+## 版本管理与发布
+
+版本号以 `version.json` 为**唯一来源**，所有版本显示与安装包文件名均由它派生。每次更新按以下三步发布，GitHub 上会为每个版本生成**独立的 Release**，历史版本永久保留、互不覆盖：
+
+```bash
+# 1. 递增版本号（默认 patch；也可 minor / major / 指定 x.y.z）
+npm run bump            # 1.1.0 -> 1.1.1
+npm run bump:minor      # 1.1.0 -> 1.2.0
+npm run bump:major      # 1.0.0 -> 2.0.0
+
+# 2. 重新打包三端产物（文件名自动带新版本号）
+bash scripts/build-all.sh
+
+# 3. 为该版本单独发布一个 GitHub Release（可重复执行，自动补传缺失资产）
+GH_TOKEN=xxxx npm run release
+```
+
+`npm run bump` 会自动把新版本同步到 `version.json`、`package.json`、`package-lock.json`、`js/version.js`、`index.html`（浏览器/APK 内显示）与 `AndroidManifest.xml`（`versionName` / `versionCode`）。`npm run release` 读取当前版本，创建 tag 为 `vX.Y.Z` 的独立 Release 并上传对应安装包；若该版本 Release 已存在则复用，不会覆盖旧版本。发布历史见 [Releases 列表](https://github.com/msyvex/daily-hub/releases)。
 
 ## 浏览器预览（无需安装）
 
