@@ -7,8 +7,9 @@
     ui: {
       'brand.name': 'DailyHub', 'brand.sub': '데일리 스페이스',
       'brand.fullTitle': 'DailyHub 데일리 스페이스',
-      'common.today': '오늘', 'common.theme.light': '라이트 모드', 'common.theme.dark': '다크 모드',
-      'common.theme.title': '라이트/다크 모드 전환', 'common.collapse': '탐색 표시줄 접기', 'common.expand': '탐색 표시줄 펼치기',
+      'common.today': '오늘', 'common.theme.system': '시스템 설정 따르기',
+ 'common.theme.light': '라이트 모드', 'common.theme.dark': '다크 모드',
+      'common.theme.title': '테마 전환: 시스템 / 라이트 / 다크', 'common.collapse': '탐색 표시줄 접기', 'common.expand': '탐색 표시줄 펼치기',
       'common.refresh': '🔄 새로고침', 'common.search': '🔍 검색', 'common.add': '＋ 추가',
       'common.delete': '삭제', 'common.all': '전체', 'common.active': '진행 중', 'common.done': '완료',
       'common.clearDone': '완료 항목 지우기', 'common.restart': '다시 시작', 'common.newGame': '새 게임',

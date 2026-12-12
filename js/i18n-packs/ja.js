@@ -7,8 +7,9 @@
     ui: {
       'brand.name': 'DailyHub', 'brand.sub': 'デイリースペース',
       'brand.fullTitle': 'DailyHub デイリースペース',
-      'common.today': '今日', 'common.theme.light': 'ライトモード', 'common.theme.dark': 'ダークモード',
-      'common.theme.title': 'ライト/ダークモードを切り替え', 'common.collapse': 'ナビゲーションを折りたたむ', 'common.expand': 'ナビゲーションを展開',
+      'common.today': '今日', 'common.theme.system': 'システムに従う',
+ 'common.theme.light': 'ライトモード', 'common.theme.dark': 'ダークモード',
+      'common.theme.title': 'テーマ切替：システム / ライト / ダーク', 'common.collapse': 'ナビゲーションを折りたたむ', 'common.expand': 'ナビゲーションを展開',
       'common.refresh': '🔄 更新', 'common.search': '🔍 検索', 'common.add': '＋ 追加',
       'common.delete': '削除', 'common.all': 'すべて', 'common.active': '進行中', 'common.done': '完了',
       'common.clearDone': '完了を消去', 'common.restart': '再開', 'common.newGame': '新しいゲーム',

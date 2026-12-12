@@ -7,8 +7,9 @@
     ui: {
       'brand.name': 'DailyHub', 'brand.sub': 'Daily Space',
       'brand.fullTitle': 'DailyHub',
-      'common.today': 'Today', 'common.theme.light': 'Light mode', 'common.theme.dark': 'Dark mode',
-      'common.theme.title': 'Switch light/dark mode', 'common.collapse': 'Collapse navigation', 'common.expand': 'Expand navigation',
+      'common.today': 'Today', 'common.theme.system': 'Follow system',
+ 'common.theme.light': 'Light mode', 'common.theme.dark': 'Dark mode',
+      'common.theme.title': 'Switch theme: system / light / dark', 'common.collapse': 'Collapse navigation', 'common.expand': 'Expand navigation',
       'common.refresh': '🔄 Refresh', 'common.search': '🔍 Search', 'common.add': '＋ Add',
       'common.delete': 'Delete', 'common.all': 'All', 'common.active': 'In progress', 'common.done': 'Completed',
       'common.clearDone': 'Clear completed', 'common.restart': 'Restart', 'common.newGame': 'New game',

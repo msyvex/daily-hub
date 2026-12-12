@@ -37,29 +37,68 @@
     if (target) target.classList.add('active');
   }
 
-  // 主题切换：默认跟随系统偏好，用户选择后本地保存
+  // 主题：三态（跟随系统 / 浅色 / 深色），默认跟随系统，双端一致
   const themeToggle = document.getElementById('theme-toggle');
   const themeIcon = document.getElementById('theme-icon');
   const themeLabel = document.getElementById('theme-label');
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    const isLight = theme === 'light';
-    themeIcon.textContent = isLight ? '🌙' : '☀️';
-    themeLabel.textContent = window.I18n
-      ? window.I18n.t(isLight ? 'common.theme.dark' : 'common.theme.light')
-      : (isLight ? '深色模式' : '浅色模式');
-    try { localStorage.setItem('dailyhub-theme', theme); } catch (e) {}
+  const THEME_KEY = 'dailyhub-theme';
+
+  // 读取系统当前主题：优先原生桥接返回值，否则用媒体查询
+  function detectSystemTheme() {
+    // 原生桥接（Electron / Android）同步返回
+    if (window.electronAPI && window.electronAPI.getSystemThemeSync) {
+      try {
+        const t = window.electronAPI.getSystemThemeSync();
+        if (t === 'light' || t === 'dark') return t;
+      } catch (e) {}
+    }
+    if (window.matchMedia) {
+      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    return 'dark';
   }
-  let saved = null;
-  try { saved = localStorage.getItem('dailyhub-theme'); } catch (e) {}
-  if (!saved) {
-    saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+
+  function applyTheme(mode) {
+    const actual = mode === 'system' ? detectSystemTheme() : mode;
+    document.documentElement.setAttribute('data-theme', actual);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+    const icon = mode === 'system' ? '🖥️' : (actual === 'light' ? '🌙' : '☀️');
+    const labelKey = mode === 'system' ? 'common.theme.system'
+      : (actual === 'light' ? 'common.theme.dark' : 'common.theme.light');
+    const fallback = mode === 'system' ? '跟随系统' : (actual === 'light' ? '深色模式' : '浅色模式');
+    themeIcon.textContent = icon;
+    themeLabel.textContent = window.I18n ? window.I18n.t(labelKey) : fallback;
+    if (themeToggle) themeToggle.title = window.I18n ? window.I18n.t('common.theme.title') : '切换主题';
   }
-  applyTheme(saved);
+
+  let themeMode = 'system';
+  try {
+    const savedMode = localStorage.getItem(THEME_KEY);
+    if (savedMode === 'system' || savedMode === 'light' || savedMode === 'dark') themeMode = savedMode;
+    else if (savedMode === 'auto' || !savedMode) themeMode = 'system';
+  } catch (e) {}
+  applyTheme(themeMode);
+
   themeToggle.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
+    const order = ['system', 'light', 'dark'];
+    themeMode = order[(order.indexOf(themeMode) + 1) % order.length];
+    try { localStorage.setItem(THEME_KEY, themeMode); } catch (e) {}
+    applyTheme(themeMode);
   });
+
+  // 系统主题实时变化：仅在"跟随系统"模式下响应，两端一致
+  function onSystemThemeChange() {
+    if (themeMode === 'system') applyTheme('system');
+  }
+  if (window.matchMedia) {
+    try {
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      if (mq.addEventListener) mq.addEventListener('change', onSystemThemeChange);
+      else if (mq.addListener) mq.addListener(onSystemThemeChange);
+    } catch (e) {}
+  }
+  // 原生桥接回调（Electron 通过 IPC、Android 通过 onConfigurationChanged）
+  window._dhSystemThemeChanged = onSystemThemeChange;
 
   // 侧边栏收缩
   const appShell = document.querySelector('.app-shell');

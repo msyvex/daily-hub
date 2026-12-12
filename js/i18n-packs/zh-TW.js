@@ -7,8 +7,9 @@
     ui: {
       'brand.name': 'DailyHub', 'brand.sub': '每日空間',
       'brand.fullTitle': 'DailyHub 每日空間',
-      'common.today': '今天', 'common.theme.light': '淺色模式', 'common.theme.dark': '深色模式',
-      'common.theme.title': '切換淺色/深色模式', 'common.collapse': '收合導覽列', 'common.expand': '展開導覽列',
+      'common.today': '今天', 'common.theme.system': '跟隨系統',
+ 'common.theme.light': '淺色模式', 'common.theme.dark': '深色模式',
+      'common.theme.title': '切換主題：跟隨系統 / 淺色 / 深色', 'common.collapse': '收合導覽列', 'common.expand': '展開導覽列',
       'common.refresh': '🔄 重新整理', 'common.search': '🔍 搜尋', 'common.add': '＋ 新增',
       'common.delete': '刪除', 'common.all': '全部', 'common.active': '進行中', 'common.done': '已完成',
       'common.clearDone': '清除已完成', 'common.restart': '重新開始', 'common.newGame': '新遊戲',

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, shell, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, Menu, nativeTheme } = require('electron');
 const path = require('path');
 
 let mainWindow;
@@ -22,6 +22,13 @@ function createWindow() {
 
   Menu.setApplicationMenu(null);
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
+
+  // 系统深浅主题实时变化 → 通知渲染进程（与 Android 行为一致）
+  nativeTheme.on('updated', () => {
+    if (mainWindow && mainWindow.webContents) {
+      mainWindow.webContents.send('system-theme-changed', nativeTheme.shouldUseDarkColors ? 'dark' : 'light');
+    }
+  });
 
   mainWindow.on('closed', () => {
     mainWindow = null;
@@ -217,3 +224,9 @@ ipcMain.handle('fetch-weather', async (event, lat, lon, city) => {
 });
 
 ipcMain.handle('get-app-version', () => app.getVersion());
+
+/* ---------- 系统主题：桌面与 Android 统一接口 ---------- */
+ipcMain.handle('get-system-theme', () => nativeTheme.shouldUseDarkColors ? 'dark' : 'light');
+ipcMain.on('get-system-theme-sync', (event) => {
+  event.returnValue = nativeTheme.shouldUseDarkColors ? 'dark' : 'light';
+});

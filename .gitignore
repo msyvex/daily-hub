@@ -7,6 +7,8 @@ build/
 # 大体积安装包（超过 GitHub 100MB 单文件限制，改由 Releases 提供）
 dist/*.AppImage
 dist/*.zip
+dist/*.exe
+dist/latest-linux.yml
 dist/win-unpacked/
 dist/linux-unpacked/
 
