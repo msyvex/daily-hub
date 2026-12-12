@@ -178,9 +178,14 @@ ipcMain.handle('open-in-app-browser', async (event, url) => {
     readerWindow.webContents.setWindowOpenHandler(({ url: target }) => {
       if (/^https?:\/\//i.test(target)) {
         readerWindow.loadURL(target, { userAgent: UA });
-        return { action: 'deny' };
       }
       return { action: 'deny' };
+    });
+    // 拦截页面主动导航：只允许 http(s)，其余（如百度/头条唤起 App 的 deep link）一律阻止
+    readerWindow.webContents.on('will-navigate', (event, target) => {
+      if (!/^https?:\/\//i.test(target)) {
+        event.preventDefault();
+      }
     });
     readerWindow.on('closed', () => { readerWindow = null; });
     await readerWindow.loadURL(url, { userAgent: UA });
