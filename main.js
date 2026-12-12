@@ -148,6 +148,48 @@ ipcMain.handle('open-external', async (event, url) => {
   return false;
 });
 
+/* ---------- 应用内阅读窗口：在软件内直接加载新闻原文 ---------- */
+let readerWindow = null;
+
+ipcMain.handle('open-in-app-browser', async (event, url) => {
+  if (!url || !/^https?:\/\//i.test(url)) return { ok: false, error: 'invalid url' };
+  try {
+    if (readerWindow && !readerWindow.isDestroyed()) {
+      readerWindow.loadURL(url, { userAgent: UA });
+      readerWindow.show();
+      readerWindow.focus();
+      return { ok: true };
+    }
+    readerWindow = new BrowserWindow({
+      width: 1000,
+      height: 760,
+      minWidth: 640,
+      minHeight: 480,
+      title: 'DailyHub · 阅读',
+      icon: path.join(__dirname, 'assets', 'app-icon.ico'),
+      backgroundColor: nativeTheme.shouldUseDarkColors ? '#0f172a' : '#ffffff',
+      webPreferences: {
+        nodeIntegration: false,
+        contextIsolation: true,
+        sandbox: true
+      }
+    });
+    // 新闻页内新窗口链接仍在应用内打开，不跳出外部浏览器
+    readerWindow.webContents.setWindowOpenHandler(({ url: target }) => {
+      if (/^https?:\/\//i.test(target)) {
+        readerWindow.loadURL(target, { userAgent: UA });
+        return { action: 'deny' };
+      }
+      return { action: 'deny' };
+    });
+    readerWindow.on('closed', () => { readerWindow = null; });
+    await readerWindow.loadURL(url, { userAgent: UA });
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message || String(err) };
+  }
+});
+
 ipcMain.handle('fetch-article', async (event, id) => {
   try {
     const data = await getJSON(`https://news-at.zhihu.com/api/4/news/${encodeURIComponent(id)}`);

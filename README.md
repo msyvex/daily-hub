@@ -6,7 +6,7 @@
 
 | 模块 | 内容 |
 | --- | --- |
-| 今日新闻 | 聚合知乎日报、百度热搜、今日头条三个真实数据源，可切换来源、手动刷新、在浏览器打开原文；知乎日报支持应用内阅读正文 |
+| 今日新闻 | 聚合知乎日报、百度热搜、今日头条三个真实数据源，可切换来源、手动刷新；点击任意新闻即在软件内打开原文网页直接阅读（桌面端为应用内阅读窗口、手机端为应用内网页），无需跳转外部浏览器 |
 | 天气查询 | 中文城市搜索 + 定位，显示实时温度、体感、湿度、风速与未来 6 天预报，数据来自 Open-Meteo（无需 API Key），自动记住上次城市 |
 | 待办清单 | 添加 / 勾选完成 / 删除任务，全部 / 进行中 / 已完成筛选，清除已完成，本地持久化 |
 | 番茄钟 | 25 分钟专注 + 5 分钟短休息 + 15 分钟长休息循环，开始 / 暂停 / 重置，完成提示音，今日完成数与专注分钟统计 |
@@ -32,15 +32,15 @@
 
 从 GitHub Releases 下载（[全部版本](https://github.com/msyvex/daily-hub/releases)）。每个版本都是**独立发布**的 Release，需要旧版本可在发布页历史记录中下载。
 
-**最新版本 v1.1.0**（[该版本发布页](https://github.com/msyvex/daily-hub/releases/tag/v1.1.0)）：
+**最新版本 v1.2.0**（[该版本发布页](https://github.com/msyvex/daily-hub/releases/tag/v1.2.0)）：
 
 | 平台 | 下载 | 说明 |
 | --- | --- | --- |
-| Windows | [DailyHub-1.1.0-Windows.exe](https://github.com/msyvex/daily-hub/releases/download/v1.1.0/DailyHub-1.1.0-Windows.exe) | 单文件便携版，双击即可运行，免安装无需管理员权限（另提供 [zip 免安装版](https://github.com/msyvex/daily-hub/releases/download/v1.1.0/DailyHub-1.1.0-Windows-Portable.zip)） |
-| Linux | [DailyHub-1.1.0.AppImage](https://github.com/msyvex/daily-hub/releases/download/v1.1.0/DailyHub-1.1.0.AppImage) | 赋予执行权限后直接运行 |
-| Android | [DailyHub-v1.1.0.apk](https://github.com/msyvex/daily-hub/releases/download/v1.1.0/DailyHub-v1.1.0.apk) | Android 5.0+ 安装即可，已签名（v1/v2/v3） |
+| Windows | [DailyHub-1.2.0-Windows.exe](https://github.com/msyvex/daily-hub/releases/download/v1.2.0/DailyHub-1.2.0-Windows.exe) | 单文件便携版，双击即可运行，免安装无需管理员权限（另提供 [zip 免安装版](https://github.com/msyvex/daily-hub/releases/download/v1.2.0/DailyHub-1.2.0-Windows-Portable.zip)） |
+| Linux | [DailyHub-1.2.0.AppImage](https://github.com/msyvex/daily-hub/releases/download/v1.2.0/DailyHub-1.2.0.AppImage) | 赋予执行权限后直接运行 |
+| Android | [DailyHub-v1.2.0.apk](https://github.com/msyvex/daily-hub/releases/download/v1.2.0/DailyHub-v1.2.0.apk) | Android 5.0+ 安装即可，已签名（v1/v2/v3） |
 
-历史版本：[v1.0.0](https://github.com/msyvex/daily-hub/releases/tag/v1.0.0)。本地源码目录 `dist/` 下也保留了一份当前版本的构建产物。
+历史版本：[v1.1.0](https://github.com/msyvex/daily-hub/releases/tag/v1.1.0) · [v1.0.0](https://github.com/msyvex/daily-hub/releases/tag/v1.0.0)。本地源码目录 `dist/` 下也保留了一份当前版本的构建产物。
 
 ## 源码运行
 

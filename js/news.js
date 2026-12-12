@@ -88,6 +88,19 @@
 
   async function openDetail(id) {
     const card = listEl.querySelector(`.news-card[data-id="${CSS.escape(id)}"]`);
+    const url = card ? (card.dataset.url || '') : '';
+
+    // 优先：在软件内直接打开原文网页（知乎 / 百度 / 头条全部来源）
+    if (url && /^https?:\/\//i.test(url) && window.electronAPI && window.electronAPI.openInAppBrowser) {
+      try {
+        await window.electronAPI.openInAppBrowser(url);
+        return;
+      } catch (e) {
+        // 应用内打开失败时，回退到弹窗预览
+      }
+    }
+
+    // 回退：纯浏览器预览 / 老版本原生壳，弹窗内展示
     const title = card ? card.querySelector('.news-title').textContent : T('news.detail');
     const source = card ? card.querySelector('.news-source').textContent : '';
     const time = card ? card.querySelector('.news-meta span').textContent : '';
@@ -113,7 +126,6 @@
       bodyHtml += '<p>' + T('news.openBrowser') + '</p>';
     }
 
-    const url = card ? (card.dataset.url || '') : '';
     modalBody.innerHTML = bodyHtml + (url ? `<a class="open-link" href="#" id="modal-open-link">${T('news.openLink')}</a>` : '');
     modal.classList.remove('hidden');
 
