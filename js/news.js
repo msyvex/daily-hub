@@ -66,23 +66,32 @@
     showNotice('');
     listEl.innerHTML = '<div class="loading-state"><div class="spinner"></div><p>' + T('news.loading') + '</p></div>';
 
-    if (!window.electronAPI || !window.electronAPI.fetchNews) {
+    // 优先使用桌面 / Android 原生桥接抓取
+    const nativeFetch = window.electronAPI && window.electronAPI.fetchNews;
+    // 纯浏览器（预览模式）走前端 CORS 代理抓取，让应用内也能获取真实新闻
+    const browserFetch = window.NewsBrowser && window.NewsBrowser.fetchNews;
+    const fetcher = nativeFetch || browserFetch;
+
+    if (!fetcher) {
       render(FALLBACK_NEWS);
       showNotice(T('news.noticePreview'));
       return;
     }
 
     try {
-      const res = await window.electronAPI.fetchNews(source);
-      if (res.ok && res.items.length) {
+      const res = nativeFetch
+        ? await nativeFetch(source)
+        : await browserFetch(source);
+      if (res && res.ok && res.items && res.items.length) {
         render(res.items);
+        showNotice('');
       } else {
         render(FALLBACK_NEWS);
-        showNotice(T('news.failPrefix') + (res.error || T('news.networkErr')) + T('news.failSuffix'));
+        showNotice(T('news.failPrefix') + (res && res.error || T('news.networkErr')) + T('news.failSuffix'));
       }
     } catch (err) {
       render(FALLBACK_NEWS);
-      showNotice(T('news.failPrefix') + err.message + T('news.failSuffix'));
+      showNotice(T('news.failPrefix') + (err && err.message || T('news.networkErr')) + T('news.failSuffix'));
     }
   }
 

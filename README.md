@@ -6,7 +6,7 @@
 
 | 模块 | 内容 |
 | --- | --- |
-| 今日新闻 | 聚合知乎日报、百度热搜、今日头条三个真实数据源，可切换来源、手动刷新；点击任意新闻即在软件内打开原文网页直接阅读（桌面端为应用内阅读窗口、手机端为应用内网页）；页面内链接与唤起 App 的跳转均被拦截在软件内，不会跳到外部浏览器 |
+| 今日新闻 | 聚合知乎日报、百度热搜、今日头条三个真实数据源，可切换来源、手动刷新；桌面端 / 手机端由原生层抓取，纯浏览器预览通过 CORS 代理联网抓取，三端均获取真实新闻（断网时才降级示例并可重试）；点击任意新闻即在软件内打开原文网页直接阅读，页面内链接与唤起 App 的跳转均被拦截在软件内，不会跳到外部浏览器 |
 | 天气查询 | 中文城市搜索 + 定位，显示实时温度、体感、湿度、风速与未来 6 天预报，数据来自 Open-Meteo（无需 API Key），自动记住上次城市 |
 | 待办清单 | 添加 / 勾选完成 / 删除任务，全部 / 进行中 / 已完成筛选，清除已完成，本地持久化 |
 | 番茄钟 | 25 分钟专注 + 5 分钟短休息 + 15 分钟长休息循环，开始 / 暂停 / 重置，完成提示音，今日完成数与专注分钟统计 |
@@ -32,15 +32,15 @@
 
 从 GitHub Releases 下载（[全部版本](https://github.com/msyvex/daily-hub/releases)）。每个版本都是**独立发布**的 Release，需要旧版本可在发布页历史记录中下载。
 
-**最新版本 v1.3.0**（[该版本发布页](https://github.com/msyvex/daily-hub/releases/tag/v1.3.0)）：
+**最新版本 v1.4.0**（[该版本发布页](https://github.com/msyvex/daily-hub/releases/tag/v1.4.0)）：
 
 | 平台 | 下载 | 说明 |
 | --- | --- | --- |
-| Windows | [DailyHub-1.3.0-Windows.exe](https://github.com/msyvex/daily-hub/releases/download/v1.3.0/DailyHub-1.3.0-Windows.exe) | 单文件便携版，双击即可运行，免安装无需管理员权限（另提供 [zip 免安装版](https://github.com/msyvex/daily-hub/releases/download/v1.3.0/DailyHub-1.3.0-Windows-Portable.zip)） |
-| Linux | [DailyHub-1.3.0.AppImage](https://github.com/msyvex/daily-hub/releases/download/v1.3.0/DailyHub-1.3.0.AppImage) | 赋予执行权限后直接运行 |
-| Android | [DailyHub-v1.3.0.apk](https://github.com/msyvex/daily-hub/releases/download/v1.3.0/DailyHub-v1.3.0.apk) | Android 5.0+ 安装即可，已签名（v1/v2/v3） |
+| Windows | [DailyHub-1.4.0-Windows.exe](https://github.com/msyvex/daily-hub/releases/download/v1.4.0/DailyHub-1.4.0-Windows.exe) | 单文件便携版，双击即可运行，免安装无需管理员权限（另提供 [zip 免安装版](https://github.com/msyvex/daily-hub/releases/download/v1.4.0/DailyHub-1.4.0-Windows-Portable.zip)） |
+| Linux | [DailyHub-1.4.0.AppImage](https://github.com/msyvex/daily-hub/releases/download/v1.4.0/DailyHub-1.4.0.AppImage) | 赋予执行权限后直接运行 |
+| Android | [DailyHub-v1.4.0.apk](https://github.com/msyvex/daily-hub/releases/download/v1.4.0/DailyHub-v1.4.0.apk) | Android 5.0+ 安装即可，已签名（v1/v2/v3） |
 
-历史版本：[v1.2.0](https://github.com/msyvex/daily-hub/releases/tag/v1.2.0) · [v1.1.0](https://github.com/msyvex/daily-hub/releases/tag/v1.1.0) · [v1.0.0](https://github.com/msyvex/daily-hub/releases/tag/v1.0.0)。本地源码目录 `dist/` 下也保留了一份当前版本的构建产物。
+历史版本：[v1.3.0](https://github.com/msyvex/daily-hub/releases/tag/v1.3.0) · [v1.2.0](https://github.com/msyvex/daily-hub/releases/tag/v1.2.0) · [v1.1.0](https://github.com/msyvex/daily-hub/releases/tag/v1.1.0) · [v1.0.0](https://github.com/msyvex/daily-hub/releases/tag/v1.0.0)。本地源码目录 `dist/` 下也保留了一份当前版本的构建产物。
 
 ## 源码运行
 
@@ -94,11 +94,11 @@ GH_TOKEN=xxxx npm run release
 
 ## 浏览器预览（无需安装）
 
-直接用浏览器打开 `index.html` 也能使用主题切换、小游戏和 MBTI 测试；新闻模块会显示示例内容，真实新闻需运行桌面客户端或 APK 后自动获取。
+直接用浏览器打开 `index.html` 也能使用全部功能：新闻模块会**自动联网获取知乎日报 / 百度热搜 / 今日头条的真实新闻**（通过公共 CORS 代理转发），无需安装客户端。仅当网络不可用时会降级显示示例内容，此时点击刷新即可重试。桌面客户端与手机 App 则使用原生层抓取，速度更快、更稳定。
 
 ## 说明
 
-- 新闻通过桌面端主进程 / Android 原生层请求公开接口，规避跨域限制；接口不可用时自动降级为示例内容并提示。
+- 新闻获取三端一致：桌面端走 Electron 主进程、Android 走原生层请求公开接口以规避跨域；纯浏览器环境由 `js/news-browser.js` 通过公共 CORS 代理（allorigins，含 codetabs 备用）请求同样的数据源，共用一套数据映射逻辑。任意环节失败才降级为示例内容并提示重试。
 - 应用不收集、不上传任何个人数据；主题偏好、待办、笔记、日程、账目、时钟城市等均存于浏览器/应用本地，MBTI 答题结果只保存在页面内存中。
 - 密码生成器使用浏览器加密随机数在本地生成，密码不会上传或联网传输；为方便使用会保留最近生成记录于本地。
 - 新闻版权归各原始平台所有，应用仅做聚合展示与跳转。
