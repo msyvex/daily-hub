@@ -27,6 +27,7 @@
       'news.loading': '뉴스를 불러오는 중…', 'news.empty': '뉴스가 없습니다', 'news.readDetail': '자세히 보기 →',
       'news.noticePreview': '현재 뉴스를 온라인으로 가져올 수 없습니다. 예시 콘텐츠를 표시합니다. 데스크톱 앱, 모바일 앱 또는 온라인 브라우저에서 열면 실제 뉴스를 가져옵니다.',
       'news.failPrefix': '뉴스 불러오기 실패: ', 'news.failSuffix': '. 예시 콘텐츠를 표시합니다.', 'news.networkErr': '네트워크 오류',
+      'news.fromCache': '네트워크가 불안정해 최근에 가져온 뉴스를 표시합니다.', 'news.fromSnapshot': '오프라인 상태여서 내장된 실제 뉴스 스냅샷을 표시합니다(실시간 아님).',
       'news.detail': '뉴스 상세', 'news.loadingBody': '본문을 불러오는 중…',
       'news.noInApp': '이 기사는 앱 내에서 읽을 수 없습니다. 아래 링크를 눌러 브라우저에서 전체 내용을 확인하세요.',
       'news.bodyFail': '본문을 불러오지 못했습니다. 아래 링크를 눌러 브라우저에서 확인하세요.',

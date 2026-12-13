@@ -84,7 +84,12 @@
         : await browserFetch(source);
       if (res && res.ok && res.items && res.items.length) {
         render(res.items);
-        showNotice('');
+        // 非实时数据给出轻提示（缓存 / 快照仍是真实新闻，只是可能非当日）
+        if (!nativeFetch && (res.cached || res.snapshot)) {
+          showNotice(T(res.snapshot ? 'news.fromSnapshot' : 'news.fromCache'));
+        } else {
+          showNotice('');
+        }
       } else {
         render(FALLBACK_NEWS);
         showNotice(T('news.failPrefix') + (res && res.error || T('news.networkErr')) + T('news.failSuffix'));

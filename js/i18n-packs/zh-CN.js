@@ -27,6 +27,7 @@
       'news.loading': '正在加载新闻…', 'news.empty': '暂无新闻数据', 'news.readDetail': '阅读详情 →',
       'news.noticePreview': '当前环境无法联网获取新闻，正在显示示例内容。请在桌面客户端、手机 App 或可联网的浏览器中打开以获取真实新闻。',
       'news.failPrefix': '新闻加载失败：', 'news.failSuffix': '。已显示示例内容。', 'news.networkErr': '网络异常',
+      'news.fromCache': '当前网络不稳定，显示的是最近一次成功获取的新闻。', 'news.fromSnapshot': '当前无法联网，显示的是内置的真实新闻快照（非实时）。',
       'news.detail': '新闻详情', 'news.loadingBody': '正在加载正文…',
       'news.noInApp': '该文章暂不支持应用内阅读，点击下方链接在浏览器中查看完整内容。',
       'news.bodyFail': '正文加载失败，点击下方链接在浏览器中查看。',

@@ -27,6 +27,7 @@
       'news.loading': 'Loading news…', 'news.empty': 'No news available', 'news.readDetail': 'Read more →',
       'news.noticePreview': 'Unable to fetch news online right now, showing samples. Open the desktop app, mobile app, or an online browser to get real news.',
       'news.failPrefix': 'Failed to load news: ', 'news.failSuffix': '. Showing samples.', 'news.networkErr': 'Network error',
+      'news.fromCache': 'Connection unstable — showing the most recently fetched news.', 'news.fromSnapshot': 'Offline — showing a built-in real-news snapshot (not live).',
       'news.detail': 'News detail', 'news.loadingBody': 'Loading article…',
       'news.noInApp': 'This article cannot be read in-app. Open the link below to view it in your browser.',
       'news.bodyFail': 'Failed to load the article. Open the link below to view it in your browser.',

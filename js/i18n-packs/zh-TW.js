@@ -27,6 +27,7 @@
       'news.loading': '正在載入新聞…', 'news.empty': '暫無新聞資料', 'news.readDetail': '閱讀詳情 →',
       'news.noticePreview': '目前無法連網取得新聞，正顯示範例內容。請在桌面程式、手機 App 或可連線的瀏覽器中開啟以取得真實新聞。',
       'news.failPrefix': '新聞載入失敗：', 'news.failSuffix': '。已顯示範例內容。', 'news.networkErr': '網路異常',
+      'news.fromCache': '當前網路不穩定，顯示的是最近一次成功取得的新聞。', 'news.fromSnapshot': '目前無法連網，顯示的是內建的真實新聞快照（非即時）。',
       'news.detail': '新聞詳情', 'news.loadingBody': '正在載入正文…',
       'news.noInApp': '這篇文章暫不支援應用程式內閱讀，請點擊下方連結在瀏覽器中查看完整內容。',
       'news.bodyFail': '正文載入失敗，請點擊下方連結在瀏覽器中查看。',
