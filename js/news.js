@@ -123,11 +123,16 @@
 
     let bodyHtml = `<h2>${escapeHtml(title)}</h2><div class="modal-meta">${escapeHtml(source)} · ${escapeHtml(time)}</div>${imgHtml}`;
 
-    if (id.startsWith('zhihu-') && window.electronAPI && window.electronAPI.fetchArticle) {
+    // 知乎正文：桌面/APK 用原生 fetchArticle，浏览器预览用 NewsBrowser.fetchArticle
+    const nativeArticle = window.electronAPI && window.electronAPI.fetchArticle;
+    const browserArticle = window.NewsBrowser && window.NewsBrowser.fetchArticle;
+    if (id.startsWith('zhihu-') && (nativeArticle || browserArticle)) {
       modalBody.innerHTML = bodyHtml + '<p style="color:var(--muted)">' + T('news.loadingBody') + '</p>';
       modal.classList.remove('hidden');
       try {
-        const article = await window.electronAPI.fetchArticle(id.replace('zhihu-', ''));
+        const article = nativeArticle
+          ? await nativeArticle(id.replace('zhihu-', ''))
+          : await browserArticle(id.replace('zhihu-', ''));
         if (article && article.body) {
           bodyHtml += `<div class="article-body">${article.body}</div>`;
         } else {

@@ -60,20 +60,25 @@
     });
   }
 
-  // 竞速：任一代理返回"结构正确的真实数据"即成功，否则全部失败
+  // 并行竞速：所有代理同时请求，任一返回"结构正确的真实数据"立即成功，全部失败才兜底
+  async function raceProxies(apiUrl, validate) {
+    let resolveFirst, rejectAll;
+    const firstOk = new Promise((res, rej) => { resolveFirst = res; rejectAll = rej; });
+    let settled = 0;
+    PROXIES.forEach((make) => {
+      fetchVia(make, apiUrl, 10000).then(
+        (data) => { if (validate(data)) resolveFirst(data); },
+        () => {}
+      ).then(() => {
+        if (++settled === PROXIES.length) rejectAll(new Error('all proxies failed'));
+      });
+    });
+    return firstOk;
+  }
+
   async function fetchRealtime(source) {
     const apiUrl = API[source] || API.zhihu;
-    let lastErr;
-    for (const make of PROXIES) {
-      try {
-        const data = await fetchVia(make, apiUrl, 12000);
-        if (isValid(source, data)) return data;
-        lastErr = new Error('unexpected data');
-      } catch (e) {
-        lastErr = e;
-      }
-    }
-    throw lastErr || new Error('all proxies failed');
+    return raceProxies(apiUrl, (data) => isValid(source, data));
   }
 
   const MAPPERS = {
@@ -162,5 +167,30 @@
     throw new Error('no news available');
   }
 
-  window.NewsBrowser = { fetchNews: fetchNews };
+  // 抓取知乎文章正文：内置快照 → 代理实时 → 失败
+  function cleanBody(body) {
+    return String(body || '')
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<button[\s\S]*?<\/button>/gi, '')
+      .replace(/src="\/\//g, 'src="https://');
+  }
+  async function fetchArticle(id) {
+    // 1. 内置快照正文（发布时抓取，最可靠）
+    try {
+      const snap = window.NewsSnapshot;
+      if (snap && snap.articles && snap.articles[id] && snap.articles[id].body) {
+        return { ok: true, body: snap.articles[id].body, title: snap.articles[id].title || '' };
+      }
+    } catch (e) {}
+    // 2. 代理实时抓取正文（并行竞速）
+    const apiUrl = 'https://daily.zhihu.com/api/4/news/' + encodeURIComponent(id);
+    try {
+      const data = await raceProxies(apiUrl, (d) => !!(d && d.body));
+      return { ok: true, body: cleanBody(data.body), title: data.title || '' };
+    } catch (e) {
+      return { ok: false, error: 'no body' };
+    }
+  }
+
+  window.NewsBrowser = { fetchNews: fetchNews, fetchArticle: fetchArticle };
 })();
